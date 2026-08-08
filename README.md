@@ -9,150 +9,190 @@
 
 ## 📖 Overview
 
-The **AcousticSpace Frontend Module** provides a responsive and user-friendly interface for an AI-powered Audio Deepfake Detection System.
+The **AcousticSpace Frontend Module** provides a responsive and user-friendly interface for the AI-powered Audio Deepfake Detection System.
 
-The frontend allows users to register and login securely, upload audio files, visualize audio waveforms, perform deepfake detection through the FastAPI backend, view prediction results, access prediction history, and download detection reports.
+The frontend allows users to securely register and log in, upload audio files, visualize audio waveforms, receive AI-based prediction results, view prediction history, and download detection reports.
 
-The frontend communicates with the backend using **REST APIs** and JWT-based authentication.
+The application communicates with the **FastAPI backend** through REST APIs and uses JWT-based authentication for protected features.
 
 ---
 
 ## 🎯 Main Objectives
 
-- Build a responsive React.js frontend.
-- Implement user authentication and protected routes.
-- Provide audio upload and validation functionality.
-- Visualize uploaded audio using waveforms.
-- Integrate the frontend with FastAPI APIs.
-- Display AI prediction results and confidence scores.
-- Maintain prediction history.
-- Provide downloadable detection reports.
+- Build a responsive React.js user interface
+- Implement user registration and login
+- Provide secure JWT-based authentication
+- Enable audio upload and validation
+- Display audio waveform and playback
+- Integrate the frontend with backend prediction APIs
+- Display Real/Fake prediction with confidence score
+- Maintain prediction history
+- Provide downloadable detection reports
 
 ---
 
-## 🛠️ Technologies Used
+# 📅 Weekly Development Work
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend development |
-| JavaScript (ES6) | Application logic |
-| HTML5 | Page structure |
-| CSS3 | Styling and responsive UI |
-| React Router DOM | Routing and protected pages |
-| Axios | Backend API communication |
-| WaveSurfer.js | Audio waveform visualization |
-| JWT | User authentication |
-| Local Storage | Token management |
-| FastAPI | Backend API integration |
+## 🟦 Week 1 — Frontend Foundation & UI Development
 
----
-
-## 📅 Week 1 — Frontend Foundation & UI Development
-
-### 🎯 Objective
+### Objective
 
 The first week focused on setting up the React frontend and creating the basic application structure and user interface.
 
-### 🔧 Work Completed
+### Work Completed
 
-- Set up the React.js frontend project.
-- Created the basic application structure.
-- Developed the navigation bar.
-- Created Login and Signup pages.
-- Developed the initial Dashboard layout.
-- Created reusable React components.
-- Added CSS styling for frontend pages.
-- Implemented basic routing using React Router DOM.
+- Set up the React.js frontend project
+- Created the basic project structure
+- Developed the navigation bar
+- Created Login and Signup pages
+- Designed the initial Dashboard interface
+- Created reusable frontend components
+- Added CSS styling for the major pages and components
+- Implemented React Router navigation
 
-### ✅ Outcome
+### Week 1 Outcome
 
-A functional frontend foundation with authentication pages, navigation, dashboard structure, and reusable components was created.
-
----
-
-## 📅 Week 2 — Audio Upload & Waveform Visualization
-
-### 🎯 Objective
-
-The second week focused on developing the audio upload functionality and improving the dashboard experience.
-
-### 🔧 Work Completed
-
-- Developed the **Audio Upload** component.
-- Added support for WAV, MP3, and FLAC audio files.
-- Implemented audio file type validation.
-- Added maximum file size validation of 20 MB.
-- Displayed selected file information.
-- Added audio duration detection.
-- Integrated **WaveSurfer.js** for waveform visualization.
-- Added audio playback functionality.
-- Improved the Dashboard UI and audio information section.
-- Added processing/loading states during audio analysis.
-
-### ✅ Outcome
-
-Users can select valid audio files, view their information, visualize the waveform, and prepare the file for deepfake detection.
+The basic frontend structure and major UI pages were successfully created and connected through React routing.
 
 ---
 
-## 📅 Week 3 — Backend API Integration & Detection
+## 🟩 Week 2 — Audio Upload & Waveform Module
 
-### 🎯 Objective
+### Objective
 
-The third week focused on connecting the React frontend with the FastAPI backend and implementing the actual detection workflow.
+The second week focused on developing the audio upload functionality and improving audio visualization.
 
-### 🔧 Work Completed
+### Work Completed
 
-- Integrated Axios for API communication.
-- Connected the frontend with the FastAPI backend.
-- Implemented Login API integration.
-- Implemented Signup API integration.
-- Implemented audio Prediction API integration.
-- Implemented Prediction History API integration.
-- Added JWT token handling using Local Storage.
-- Implemented protected Dashboard and History routes.
-- Connected audio upload with the backend prediction endpoint.
-- Displayed Real/Fake prediction results.
-- Displayed confidence scores.
-- Added detection time and uploaded file information.
-- Implemented API error handling for different server responses.
+- Developed the **Audio Upload** component
+- Added WAV, MP3 and FLAC file support
+- Implemented file type validation
+- Added maximum file size validation of 20 MB
+- Displayed selected file information
+- Added audio duration detection
+- Implemented audio playback
+- Integrated **WaveSurfer.js** for waveform visualization
+- Improved the audio player and waveform interface
 
-### ✅ Outcome
+### Week 2 Outcome
 
-The frontend became fully connected with the backend, allowing authenticated users to upload audio and receive real AI-based detection results.
+Users can select supported audio files, view their information and duration, play the audio, and visualize its waveform.
 
 ---
 
-## 📅 Week 4 — History, Reports, Testing & Finalization
+## 🟨 Week 3 — Backend API Integration & Detection Dashboard
 
-### 🎯 Objective
+### Objective
 
-The fourth week focused on completing remaining frontend functionality, testing the complete workflow, and preparing the module for final integration.
+The third week focused on connecting the React frontend with the FastAPI backend and implementing the actual audio detection workflow.
 
-### 🔧 Work Completed
+### Work Completed
 
-- Developed the **Prediction History** page.
-- Connected History page with the backend API.
-- Added filename-based history search.
-- Added Real/Fake result badges.
-- Added confidence percentage and prediction date/time.
-- Implemented session-expiry handling.
-- Added logout functionality.
-- Implemented downloadable detection reports.
-- Improved result cards and detection status display.
-- Added error and success messages.
-- Tested Login, Signup, Upload, Prediction, History, and Logout workflows.
-- Removed unused mock data from the frontend.
-- Added a root `.gitignore` to keep unnecessary files out of the repository.
-- Cleaned and finalized the Member 4 frontend branch.
+- Integrated Axios for backend communication
+- Connected the frontend with the FastAPI prediction API
+- Implemented audio upload through `FormData`
+- Added JWT token authorization
+- Connected the prediction response with the Dashboard
+- Displayed Real/Fake prediction
+- Displayed confidence score
+- Added detection time
+- Added processing/loading state
+- Added backend error handling
+- Connected prediction results with the Result Card
 
-### ✅ Outcome
+### Week 3 Outcome
 
-The complete frontend workflow was tested successfully and the Member 4 frontend module was finalized for project integration.
+The frontend successfully communicates with the backend and displays the AI detection result received from the prediction API.
 
 ---
 
-## 🔄 Frontend Workflow
+## 🟧 Week 4 — Authentication, History & Final Integration
+
+### Objective
+
+The fourth week focused on completing the remaining frontend functionality and preparing the module for final project integration.
+
+### Work Completed
+
+- Completed JWT-based authentication flow
+- Implemented protected Dashboard and History routes
+- Added logout functionality
+- Added session-expiry handling
+- Developed the Prediction History page
+- Connected History page with the backend History API
+- Added filename-based search in prediction history
+- Displayed prediction, confidence and date/time
+- Implemented detection report download
+- Added API error handling for different backend responses
+- Removed unused mock data
+- Added and cleaned the root `.gitignore`
+- Finalized frontend documentation
+- Tested the complete frontend workflow with the backend
+
+### Week 4 Outcome
+
+The Member 4 frontend module was completed and successfully integrated with the backend prediction and history APIs.
+
+---
+
+# ✨ Key Features
+
+## 🔐 Authentication
+
+- User Registration
+- User Login
+- JWT Authentication
+- Protected Routes
+- Logout
+- Session Expiry Handling
+
+## 🎧 Audio Upload
+
+- WAV, MP3 and FLAC support
+- File type validation
+- 20 MB maximum file size
+- File name and size display
+- File type information
+- Audio duration detection
+
+## 📊 Detection Dashboard
+
+- Selected Audio File
+- Detection Status
+- Confidence Score
+- Detection Time
+- Audio Information
+- Processing Indicator
+- AI Prediction Result
+
+## 🌊 Waveform Visualization
+
+- Audio waveform display
+- Audio playback
+- WaveSurfer.js integration
+- Audio duration display
+
+## 📜 Prediction History
+
+- Previous prediction records
+- Real/Fake status
+- Confidence score
+- Date and time
+- Filename search
+- Backend API integration
+
+## 📄 Detection Report
+
+Users can download a detection report containing:
+
+- File Name
+- Prediction Result
+- Confidence Score
+- Detection Time
+
+---
+
+# 🔄 Frontend Workflow
 
 ```text
 User
@@ -170,30 +210,49 @@ Dashboard
 Select Audio File
  │
  ▼
-File Validation
- │
- ▼
-Upload Audio
+Validate & Upload Audio
  │
  ▼
 FastAPI Prediction API
  │
  ▼
-AI Deepfake Detection
+AI Detection Model
  │
  ▼
-Prediction Result
+Prediction Response
  │
- ├── Real / Fake
- ├── Confidence
- └── Detection Time
+ ▼
+Display Result & Confidence
  │
  ▼
 Prediction History
  │
  ▼
 Download Report
-📂 Project Structure
+```
+
+---
+
+# 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| JavaScript | Application logic |
+| HTML5 | Page structure |
+| CSS3 | UI styling |
+| Axios | Backend API communication |
+| React Router DOM | Page navigation and protected routes |
+| WaveSurfer.js | Audio waveform visualization |
+| JWT | User authentication |
+| Local Storage | Token storage |
+| Git & GitHub | Version control |
+
+---
+
+# 📂 Project Structure
+
+```text
 acousticspace-frontend
 │
 ├── public
@@ -235,124 +294,142 @@ acousticspace-frontend
 ├── package.json
 ├── package-lock.json
 └── README.md
-✨ Key Features
-🔐 Authentication
-User Registration
-User Login
-JWT Authentication
-Protected Routes
-Logout
-Session Expiry Handling
-🎧 Audio Upload
-WAV, MP3 and FLAC support
-File validation
-20 MB maximum file size
-File information display
-Audio duration detection
-📊 Detection Dashboard
-Detection status
-Confidence score
-Detection time
-Audio information
-Processing indicator
-AI prediction result
-🌊 Waveform Visualization
-Audio waveform display
-Audio playback
-WaveSurfer.js integration
-📜 Prediction History
-Previous prediction records
-Real/Fake status
-Confidence score
-Date and time
-Filename search
-📄 Detection Report
+```
 
-Users can download a report containing:
+---
 
-Audio file name
-Prediction result
-Confidence score
-Detection time
-🔗 API Integration
+# ⚛️ React Concepts Used
 
-The frontend communicates with the FastAPI backend through REST APIs.
+- Functional Components
+- `useState()`
+- `useEffect()`
+- `useRef()`
+- Props
+- Conditional Rendering
+- React Router DOM
+- Axios
+- Local Storage
+- Form Handling
+- API Integration
 
-Integrated APIs
-/auth/login
-/auth/signup
-/predict/
-/history/
+---
 
-JWT authentication is used for protected API requests.
+# 🔗 API Integration
 
-📊 Development Status
-Module	Status
-Login	                                      ✅ Completed
-Signup	                                      ✅ Completed
-Dashboard	                                  ✅ Completed
-Audio Upload	                              ✅ Completed
-File Validation	                              ✅ Completed
-Waveform Viewer	                              ✅ Completed
-Backend API Integration	                      ✅ Completed
-JWT Authentication	                          ✅ Completed
-Prediction Result	                          ✅ Completed
-Prediction History	                          ✅ Completed
-Search History	                              ✅ Completed
-Report Download	                              ✅ Completed
-Logout	                                      ✅ Completed
-Frontend Testing	                          ✅ Completed
+The frontend communicates with the FastAPI backend using REST APIs.
 
-👩‍💻 Member 4 Contribution
-As Member 4 — Frontend Developer, I contributed to:
+### Integrated APIs
 
-Designing the React frontend architecture.
-Developing Login and Signup interfaces.
-Building the Dashboard.
-Developing the Audio Upload component.
-Implementing audio validation.
-Integrating WaveSurfer.js.
-Connecting frontend APIs with FastAPI.
-Implementing JWT authentication and protected routes.
-Developing Prediction History.
-Creating the Detection Result component.
-Implementing report download functionality.
-Testing and refining the complete frontend workflow.
-Maintaining and finalizing the frontend Git branch.
+- **Authentication API**
+  - Login
+  - Signup
 
-🏆 Final Outcome
-The AcousticSpace Frontend Module provides a complete interface for the audio deepfake detection system.
+- **Prediction API**
+  - Audio upload
+  - Deepfake prediction
 
-Users can:
+- **History API**
+  - Retrieve previous predictions
 
-Register / Login
-      ↓
-Upload Audio
-      ↓
-Validate Audio
-      ↓
-View Waveform
-      ↓
-Run Detection
-      ↓
-View Real/Fake Result
-      ↓
-Check Confidence
-      ↓
-View Prediction History
-      ↓
-Download Report
+JWT tokens are used to authorize protected API requests.
 
-The frontend is integrated with the FastAPI backend and is ready for complete project integration.
+---
 
-🚀 Future Enhancements
-Dark Mode
-Drag & Drop Audio Upload
-Advanced Loading Animations
-Improved Mobile Responsiveness
-Cloud Deployment
-Real-Time Audio Detection
-🎧 AcousticSpace
-AI-Powered Audio Deepfake Detection System
+# 📦 Main Components
 
-Frontend Module — Member 4
+### `Navbar`
+Provides navigation between Dashboard and History and includes logout functionality.
+
+### `AudioUpload`
+Handles audio selection, validation, file information and upload initiation.
+
+### `WaveformViewer`
+Displays the uploaded audio waveform and provides audio playback.
+
+### `ResultCard`
+Displays the prediction result, confidence score, detection time and report download option.
+
+### `Dashboard`
+Combines audio upload, waveform visualization, prediction processing and result display.
+
+### `History`
+Displays previous prediction records retrieved from the backend.
+
+### `Login`
+Handles user authentication and JWT token storage.
+
+### `Signup`
+Provides user registration functionality.
+
+---
+
+# 📊 Development Status
+
+| Module | Status |
+|---|---|
+| React Frontend Setup | ✅ Completed |
+| Login | ✅ Completed |
+| Signup | ✅ Completed |
+| Dashboard | ✅ Completed |
+| Audio Upload | ✅ Completed |
+| Audio Validation | ✅ Completed |
+| Waveform Viewer | ✅ Completed |
+| Audio Playback | ✅ Completed |
+| Backend API Integration | ✅ Completed |
+| JWT Authentication | ✅ Completed |
+| Protected Routes | ✅ Completed |
+| Detection Result | ✅ Completed |
+| Prediction History | ✅ Completed |
+| Report Download | ✅ Completed |
+| Error Handling | ✅ Completed |
+| Final Frontend Integration | ✅ Completed |
+
+---
+
+# 👩‍💻 Member 4 Contribution
+
+As **Member 4 — Frontend Developer**, I contributed to:
+
+- Designing the frontend architecture
+- Developing Login and Signup pages
+- Building the Dashboard interface
+- Implementing Audio Upload functionality
+- Adding audio validation and information display
+- Integrating WaveSurfer.js for waveform visualization
+- Connecting React with FastAPI REST APIs
+- Implementing JWT authentication
+- Developing the Prediction History page
+- Creating the Detection Result module
+- Implementing report download functionality
+- Handling API errors and session expiry
+- Improving the overall frontend UI and user experience
+- Completing final frontend integration and testing
+
+---
+
+# 🌱 Future Enhancements
+
+- Dark Mode
+- Drag & Drop Audio Upload
+- Improved Loading Animations
+- Further Mobile UI Optimization
+- Cloud Deployment
+- Real-Time Audio Detection
+
+---
+
+# 🏆 Conclusion
+
+The **AcousticSpace Frontend Module** provides a complete interface for AI-powered audio deepfake detection.
+
+The module supports authentication, audio upload and validation, waveform visualization, backend prediction integration, result display, prediction history and report generation.
+
+The frontend is now ready to work as the user-facing layer of the complete **AcousticSpace Audio Deepfake Detection System**.
+
+---
+
+## 🎧 AcousticSpace
+
+**Audio Deepfake Detection System**  
+**Frontend Module — Member 4**  
+**React.js | FastAPI Integration | WaveSurfer.js**
