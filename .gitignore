@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Backend local files
+AcousticSpace-Backend/
+
+# ZIP files
+*.zip
+
+# Frontend build
+acousticspace-frontend/build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Temporary/local files
+uvicorn
+tracked-files.txt
