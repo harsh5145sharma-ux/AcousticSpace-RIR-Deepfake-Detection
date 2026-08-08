@@ -5,6 +5,7 @@ function ResultCard({
   confidence,
   selectedFile,
   detectionTime,
+  result,
 }) {
   const color =
     status === "Real"
@@ -92,8 +93,21 @@ This report is generated for demo purposes.
         <strong>Filename:</strong>{" "}
         {selectedFile ? selectedFile.name : "-"}
       </p>
+      {result?.flagged_segments &&
+        result.flagged_segments.length > 0 && (
+         <div className="flagged-segments">
+          <h3>⚠️ Suspicious Segments</h3>
 
-      <p className="analysis-message">
+         {result.flagged_segments.map((segment, index) => (
+           <p key={index}>
+              Segment {index + 1}:{" "}
+              {segment[0].toFixed(1)}s - {segment[1].toFixed(1)}s
+          </p>
+        ))}
+      </div>
+     )}
+
+    <p className="analysis-message">
         {status === "Not Tested"
           ? "Upload an audio file to start detection."
           : "AI analysis completed successfully."}

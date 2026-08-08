@@ -35,7 +35,22 @@ function History() {
       setFilteredHistory(res.data);
     } catch (err) {
       console.log(err);
-      alert("Unable to load history");
+
+      const statusCode = err.response?.status;
+
+      if (statusCode === 401) {
+       localStorage.removeItem("token");
+       alert("Session expired. Please login again.");
+       window.location.href = "/login";
+       return;
+      }
+
+      if (statusCode === 500) {
+         alert("Something went wrong on the server. Please try again.");
+         return;
+        }
+
+      alert("Unable to load prediction history.");
     } finally {
       setLoading(false);
     }

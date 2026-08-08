@@ -54,19 +54,51 @@ const data = response.data;
     setStatus(
       data.prediction.toLowerCase() === "fake" ? "Fake" : "Real"
     );
-    setConfidence(data.confidence * 100);
-    setDetectionTime(new Date().toLocaleString());
+    setConfidence(Math.round(data.confidence * 100));
+    setDetectionTime(
+      data.created_at
+         ? new Date(data.created_at).toLocaleString()
+         : new Date().toLocaleString()
+    );
     setMessage("Audio analyzed successfully. Prediction saved to history.");
     setTimeout(() => {
        setMessage("");
     }, 3000);
   } catch (error) {
     console.error(error);
-    setStatus("Error");
-    setMessage("Unable to connect to server. Please check backend and try again.");
-  } finally {
-    setIsProcessing(false);
+
+    setConfidence(0);
+    setResult(null);
+
+  const statusCode = error.response?.status;
+
+  if (statusCode === 400) {
+    setMessage("Invalid request or unsupported audio file.");
+  } else if (statusCode === 401) {
+    localStorage.removeItem("token");
+    alert("Session expired. Please login again.");
+    navigate("/login");
+    return;
+  } else if (statusCode === 413) {
+    setMessage("File is too large. Maximum allowed size is 20 MB.");
+  } else if (statusCode === 422) {
+    setMessage("Please check the entered information.");
+  } else if (statusCode === 500) {
+    setMessage("Something went wrong on the server. Please try again.");
+  } else if (statusCode === 503) {
+    setMessage(
+      "Detection model is currently unavailable. Please try again later."
+    );
+  } else {
+    setMessage(
+      "Unable to connect to server. Please check backend and try again."
+    );
   }
+
+  setStatus("Error");
+} finally {
+  setIsProcessing(false);
+}
 };
 
   return (
@@ -210,6 +242,7 @@ const data = response.data;
                 confidence={confidence}
                 selectedFile={selectedFile}
                 detectionTime={detectionTime}
+                result={result}
               />
 
             </div>

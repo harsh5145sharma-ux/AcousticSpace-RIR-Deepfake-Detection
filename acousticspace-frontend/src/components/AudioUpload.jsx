@@ -11,27 +11,59 @@ function AudioUpload({
   const fileInputRef = useRef(null);
 
   const handleFileChange = (event) => {
-    const file = event.target.files[0];
+  const file = event.target.files[0];
 
-    if (file) {
-      setSelectedFile(file);
+  if (!file) {
+    return;
+  }
 
-      const audio = new Audio(URL.createObjectURL(file));
+  const allowedTypes = [
+    "audio/wav",
+    "audio/x-wav",
+    "audio/mpeg",
+    "audio/mp3",
+    "audio/flac",
+    "audio/x-flac",
+  ];
 
-      audio.onloadedmetadata = () => {
-        const minutes = Math.floor(audio.duration / 60);
-        const seconds = Math.floor(audio.duration % 60);
+  const allowedExtensions = [".wav", ".mp3", ".flac"];
 
-        if (setDuration) {
-          setDuration(
-            `${minutes}:${seconds.toString().padStart(2, "0")}`
-          );
-        }
+  const fileName = file.name.toLowerCase();
+  const isValidType =
+    allowedTypes.includes(file.type) ||
+    allowedExtensions.some((ext) => fileName.endsWith(ext));
 
-        URL.revokeObjectURL(audio.src);
-      };
+  if (!isValidType) {
+    alert("Invalid audio file. Please select a WAV, MP3, or FLAC file.");
+    event.target.value = "";
+    return;
+  }
+
+  const maxSize = 20 * 1024 * 1024;
+
+  if (file.size > maxSize) {
+    alert("File is too large. Maximum allowed size is 20 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  setSelectedFile(file);
+
+  const audio = new Audio(URL.createObjectURL(file));
+
+  audio.onloadedmetadata = () => {
+    const minutes = Math.floor(audio.duration / 60);
+    const seconds = Math.floor(audio.duration % 60);
+
+    if (setDuration) {
+      setDuration(
+        `${minutes}:${seconds.toString().padStart(2, "0")}`
+      );
     }
+
+    URL.revokeObjectURL(audio.src);
   };
+};
 
   const handleUpload = () => {
     if (!selectedFile) {
@@ -66,7 +98,7 @@ function AudioUpload({
         ref={fileInputRef}
         id="audioFile"
         type="file"
-        accept=".wav,.mp3"
+        accept=".wav,.mp3,.flac"
         onChange={handleFileChange}
         className="hidden-input"
       />
@@ -102,7 +134,7 @@ function AudioUpload({
           <hr />
 
           <p>
-            <b>Supported:</b> WAV, MP3
+            <b>Supported:</b> WAV, MP3, FLAC
           </p>
 
           <p>
@@ -124,4 +156,4 @@ function AudioUpload({
   );
 }
 
-export default AudioUpload;
+export default AudioUpload; 
